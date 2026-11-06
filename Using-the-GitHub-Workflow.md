@@ -2,6 +2,7 @@
 
 1. [How to add a workflow](#1-how-to-add-a-workflow)
 2. [How to block merging when the workflow fails](#2-how-to-block-merging-when-the-workflow-fails)
+3. [How to create an issue and the handling process](#3-how-to-create-an-issue-and-the-handling-process)
 
 ---
 
@@ -116,3 +117,50 @@ On a pull request into `main`, the **Merge** button is disabled while the `build
 - The check only appears in the search box after the workflow has run at least once
 - Private repositories on the Free plan do not support branch protection; public repos do
 - Admins can still bypass the rule unless **Do not allow bypassing the above settings** is enabled
+
+---
+
+## 3. How to create an issue and the handling process
+
+### Creating an issue
+
+Where: on GitHub, **Repository → Issues → New issue**
+(https://github.com/hoanglong1412/AI_Workflow/issues/new)
+
+1. Enter a **title** that describes the problem specifically, e.g. `Fix failing Build Release workflow (compile error in main.cpp)`. No code or prefix is needed, GitHub assigns a unique number (e.g. `#3`) automatically.
+2. Write the **body**: description, cause (if known), proposed fix, and acceptance criteria. Screenshots can be pasted directly.
+3. Set **Assignees** (who handles it) and **Labels** (e.g. `bug`, `enhancement`) in the right-hand column.
+4. Click **Submit new issue**.
+
+Suggested body template:
+
+```
+## Description
+What is wrong or what is requested.
+
+## Cause
+(if known)
+
+## Fix
+What should be changed.
+
+## Acceptance criteria
+- Workflow passes (green)
+- Expected behavior is verified
+```
+
+### Handling process
+
+1. **Create the issue** with a clear description and acceptance criteria
+2. **Assign** it to the person who will work on it
+3. **Create a branch from `main`** named with the issue number, e.g. `fixbug/issue_3`. One branch per issue
+4. **Fix and test locally**, e.g. run `.\build_run.bat Release` in `hello_world`
+5. **Commit and push** the branch. The workflow runs automatically, check the result in the **Actions** tab
+6. **Open a Pull Request into `main`** and write `Fixes #<issue number>` in the commit message or PR description to link it to the issue
+7. **Wait for the `build-release` check to be green** (and a review if used). If branch protection is enabled, Merge stays disabled until it is green
+8. **Merge the PR**. The issue is closed automatically because of `Fixes #<number>`
+9. **Clean up**: delete the merged branch and pull the latest `main` locally
+
+Notes:
+- `Fixes #<number>` only auto-closes the issue when the PR is merged into the default branch (`main`)
+- If the PR shows "Can't automatically merge", resolve the conflicts first
