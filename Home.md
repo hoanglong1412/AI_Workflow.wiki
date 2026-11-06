@@ -8,3 +8,4 @@ Welcome. This repo contains a C++ Hello World project with a CI workflow on GitH
   - How to add a workflow
   - How to block merging when the workflow fails
   - How to create an issue and the handling process
+  - How to create a release

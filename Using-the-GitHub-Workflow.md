@@ -3,6 +3,7 @@
 1. [How to add a workflow](#1-how-to-add-a-workflow)
 2. [How to block merging when the workflow fails](#2-how-to-block-merging-when-the-workflow-fails)
 3. [How to create an issue and the handling process](#3-how-to-create-an-issue-and-the-handling-process)
+4. [How to create a release](#4-how-to-create-a-release)
 
 ---
 
@@ -164,3 +165,51 @@ What should be changed.
 Notes:
 - `Fixes #<number>` only auto-closes the issue when the PR is merged into the default branch (`main`)
 - If the PR shows "Can't automatically merge", resolve the conflicts first
+
+---
+
+## 4. How to create a release
+
+A **Release** is an official, versioned publication of the software, shown in the **Releases** section on the repo home page. It is tied to a git tag (e.g. `v1.0.0`) and can include downloadable files such as `hello.exe`. Unlike a workflow artifact (temporary, 90 days, login required), a release is kept permanently and is public if the repo is public.
+
+### Before you start
+
+- All fixes are merged into `main`
+- The `Build Release` workflow on `main` is green
+- You have the file to attach: `hello.exe` from the workflow artifact `hello-release` (Actions tab → run → Artifacts) or from `hello_world\build\Release\hello.exe` built locally
+
+### Where to do it
+
+On GitHub: **Repository → Releases → Create a new release**
+(https://github.com/hoanglong1412/AI_Workflow/releases/new)
+
+### Steps (GitHub web UI)
+
+1. Open the **new release** page
+2. In **Choose a tag**, type `v1.0.0` and select **Create new tag: v1.0.0 on publish**
+3. Set **Target** to `main`
+4. Enter a **Release title** (e.g. `v1.0.0`) and a description. **Generate release notes** can list the changes automatically
+5. Drag and drop `hello.exe` into **Attach binaries by dropping them here**
+6. Click **Publish release**
+
+### Alternative: create the tag from the command line
+
+```bash
+git checkout main
+git pull
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Then open the Releases page, choose the existing tag `v1.0.0` and continue from step 4 above.
+
+### How to check
+
+- The release appears in the **Releases** section on the right side of the repo home page and at https://github.com/hoanglong1412/AI_Workflow/releases
+- The attached `hello.exe` is listed under **Assets**
+
+### Notes
+
+- Use the format `vMAJOR.MINOR.PATCH` for tags (e.g. `v1.0.0`, `v1.0.1`, `v1.1.0`)
+- Do not delete or move a tag after it has been published
+- The attached file is added manually, so make sure it is the **Release** build
